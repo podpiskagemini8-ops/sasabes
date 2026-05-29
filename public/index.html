@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пополнение баланса | BlackoutRP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Фон с частицами -->
+    <div id="particles-js"></div>
+
+    <div class="main-wrapper">
+        <div class="donate-container">
+            <!-- Левый гангстер -->
+            <div class="deco-gangstar left">
+                <img src="material/gangstar.png" alt="Gangster Left">
+            </div>
+
+            <div class="donate-card">
+                <h1>ПОПОЛНЕНИЕ БАЛАНСА</h1>
+                <p class="subtitle">Средства будут зачислены на ваш внутриигровой счет</p>
+                <div class="form-group">
+                    <label for="steamid">Введите ваш SteamID:</label>
+                    <input type="text" id="steamid" placeholder="STEAM_0:0:12345678" required>
+                    <label for="amount">Сумма пополнения (₽):</label>
+                    <input type="number" id="amount" placeholder="100" min="10" required>
+                </div>
+                <button onclick="topUp()">ПЕРЕЙТИ К ОПЛАТЕ</button>
+            </div>
+
+            <!-- Правый гангстер -->
+            <div class="deco-gangstar right">
+                <img src="material/gangstar2.png" alt="Gangster Right">
+            </div>
+        </div>
+
+        <!-- Секция Уникальных Моделей -->
+        <div class="models-section">
+            <h2>УНИКАЛЬНЫЕ МОДЕЛИ</h2>
+            <p class="models-subtitle">Для покупки эксклюзивных моделей обращайтесь в Discord к владельцу сервера <strong style="color: #5865F2;">Morfin</strong></p>
+            
+            <div class="models-grid">
+                <div class="model-card">
+                    <div class="model-image-wrapper">
+                        <img src="material/MaxGoof.jpg" alt="Max Goof">
+                    </div>
+                    <h3>Max Goof</h3>
+                    <div class="model-price">1 750 ₽</div>
+                </div>
+                <div class="model-card">
+                    <div class="model-image-wrapper">
+                        <img src="material/vesker.jpg" alt="Vesker">
+                    </div>
+                    <h3>Vesker</h3>
+                    <div class="model-price">2 000 ₽</div>
+                </div>
+                <div class="model-card">
+                    <div class="model-image-wrapper">
+                        <img src="material/maki.jpg" alt="Maki">
+                    </div>
+                    <h3>Maki</h3>
+                    <div class="model-price">6 000 ₽</div>
+                </div>
+                <div class="model-card">
+                    <div class="model-image-wrapper">
+                        <img src="material/Billy.jpg" alt="Billy">
+                    </div>
+                    <h3>Billy</h3>
+                    <div class="model-price">3 000 ₽</div>
+                </div>
+            </div>
+
+            <a href="https://discord.gg/YGw6atRDW" target="_blank" class="discord-btn">НАПИСАТЬ MORFIN</a>
+        </div>
+
+        <div class="footer">
+            <div class="footer-block">
+                <strong>О сервисе:</strong> Данный сайт предназначен для пополнения виртуального баланса на игровом сервере BlackoutRP в игре Garry's Mod. Полученные средства (донат-рубли) используются игроками для приобретения внутриигровых статусов и предметов.
+            </div>
+            <div class="footer-block">
+                <strong>Служба поддержки:</strong><br>
+                Email: <a href="mailto:mimikovandrej8@gmail.com">mimikovandrej8@gmail.com</a><br>
+                Discord: <a href="https://discord.gg/YGw6atRDW" target="_blank">discord.gg/YGw6atRDW</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function topUp() {
+            const steamid = document.getElementById('steamid').value.trim();
+            const amount = document.getElementById('amount').value.trim();
+
+            if (!steamid || !steamid.startsWith("STEAM_")) {
+                alert("Пожалуйста, введите корректный SteamID!");
+                return;
+            }
+            if (!amount || isNaN(amount) || amount < 10) {
+                alert("Минимальная сумма пополнения - 10 рублей!");
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/buy', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ steamid: steamid, amount: amount })
+                });
+                
+                const data = await response.json();
+                if (data.url) {
+                    window.location.href = data.url; // Перенаправляем на AnyPay
+                } else {
+                    alert("Ошибка: " + (data.error || "Неизвестная ошибка"));
+                }
+            } catch (err) { alert("Ошибка соединения с сервером!"); }
+        }
+    </script>
+
+    <!-- Скрипты для фона -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#2ecc71" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.5, "random": true },
+                "size": { "value": 3, "random": true },
+                "line_linked": { "enable": true, "distance": 150, "color": "#2ecc71", "opacity": 0.2, "width": 1 },
+                "move": { "enable": true, "speed": 2, "direction": "none", "random": false, "straight": false, "out_mode": "out", "bounce": false }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": { "onhover": { "enable": true, "mode": "grab" }, "onclick": { "enable": true, "mode": "push" }, "resize": true },
+                "modes": { "grab": { "distance": 140, "line_linked": { "opacity": 0.5 } }, "push": { "particles_nb": 4 } }
+            },
+            "retina_detect": true
+        });
+    </script>
+</body>
+</html>
